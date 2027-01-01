@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gambar pemanis @usernamekamu (4:5)</title>
+<!--
+  TEMPLATE 4:5 (1080x1350) — gambar pemanis @usernamekamu
+  Susunan: teks di atas (pill, headline, baris), visual di bawah, handle kiri bawah.
+  Isi semua placeholder lalu render dengan render.sh.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Manrope:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Roboto Condensed Local"; src: local("Roboto Condensed Bold"), url("file:///usr/share/fonts/truetype/sand-box/google/Roboto%20Condensed/RobotoCondensed-VariableFont_wght.ttf"); font-weight: 700; }
+  @font-face { font-family: "Manrope Local"; src: local("Manrope ExtraBold"), local("Manrope Bold"), url("file:///usr/share/fonts/truetype/sand-box/google/Manrope/Manrope-VariableFont_wght.ttf"); font-weight: 700 800; }
+  @font-face { font-family: "Inter Local"; src: local("Inter"), url("file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf"); font-weight: 400 600; }
+
+  :root {
+    /* ===== TOKEN WARNA (TERKUNCI — jangan diganti) ===== */
+    --bg: #FCFBF7;
+    --dot: #F1EFEB;
+    --ink: #191D27;
+    --accent: #0C63E2;
+    --card: #FFFFFF;
+    --body: #232324;
+    --icon: #1C1C1E;
+    --handle: #5C5C5C;
+    --pill-warn-bg: #FEE9E6;  --pill-warn-fg: #C52527;
+    --pill-info-bg: #E4EEFC;  --pill-info-fg: #0C63E2;
+    --pill-tips-bg: #E1F4E8;  --pill-tips-fg: #1B8A4B;
+    --font-head: "Roboto Condensed", "Roboto Condensed Local", "Arial Narrow", sans-serif;
+    --font-pill: "Manrope", "Manrope Local", "Inter", sans-serif;
+    --font-body: "Inter", "Inter Local", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+
+  /* ================= KANVAS 4:5 — 1080 x 1350 ================= */
+  .canvas {
+    position: relative; overflow: hidden;
+    width: 1080px; height: 1350px;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, var(--dot) 1.5px, transparent 2px);
+    background-size: 24px 24px; background-position: 8px 8px;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pill {
+    position: absolute; left: 72px; top: 84px; height: 70px;
+    display: inline-flex; align-items: center;
+    padding: 0 40px; border-radius: 999px;
+    font-family: var(--font-pill); font-weight: 800;
+    font-size: 31px; letter-spacing: 0.015em; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .pill.warning { background: var(--pill-warn-bg); color: var(--pill-warn-fg); }
+  .pill.info    { background: var(--pill-info-bg); color: var(--pill-info-fg); }
+  .pill.tips    { background: var(--pill-tips-bg); color: var(--pill-tips-fg); }
+
+  .headline {
+    position: absolute; left: 72px; top: 196px; width: 936px;
+    font-family: var(--font-head); font-weight: 700;
+    font-size: 124px; line-height: 0.905; letter-spacing: -0.035em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .headline span { display: block; white-space: nowrap; }
+  .headline span.accent { color: var(--accent); }
+
+  .rows { position: absolute; left: 72px; top: 566px; width: 936px; display: flex; flex-direction: column; gap: 18px; }
+  .rows.n2 { top: 566px; }
+  .rows.n4 { top: 548px; gap: 14px; }
+  .rows.n4 .row { height: 72px; }
+  .row {
+    height: 80px; background: var(--card); border-radius: 22px;
+    display: flex; align-items: center; padding: 0 28px 0 30px; gap: 26px;
+    box-shadow: 0 3px 6px rgba(40, 36, 28, 0.05), 0 12px 28px rgba(40, 36, 28, 0.07);
+  }
+  .row .ico { flex: 0 0 42px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; color: var(--icon); }
+  .row .ico svg { width: 40px; height: 40px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .row .txt { font-size: 31px; font-weight: 500; color: var(--body); letter-spacing: -0.005em; white-space: nowrap; }
+
+  .handle { position: absolute; left: 74px; top: 1262px; font-size: 28px; font-weight: 400; color: var(--handle); }
+
+  /* visual di bawah baris, di atas handle */
+  .visual { position: absolute; left: 120px; top: 862px; width: 840px; height: 380px; object-fit: contain; object-position: center bottom; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- {{PILL_VARIANT}}: warning | info | tips -->
+  <div class="pill {{PILL_VARIANT}}">{{PILL_TEXT}}</div>
+
+  <h1 class="headline">
+    <span class="{{LINE1_ACCENT}}">{{LINE1}}</span>
+    <span class="{{LINE2_ACCENT}}">{{LINE2}}</span>
+    <span class="{{LINE3_ACCENT}}">{{LINE3}}</span>
+  </h1>
+
+  <!-- {{ROWS_CLASS}}: n2 | n3 | n4. Hapus blok .row yang tidak dipakai. -->
+  <div class="rows {{ROWS_CLASS}}">
+    <div class="row"><div class="ico">{{ICON1_SVG}}</div><div class="txt">{{ROW1_TEXT}}</div></div>
+    <div class="row"><div class="ico">{{ICON2_SVG}}</div><div class="txt">{{ROW2_TEXT}}</div></div>
+    <div class="row"><div class="ico">{{ICON3_SVG}}</div><div class="txt">{{ROW3_TEXT}}</div></div>
+    <!-- <div class="row"><div class="ico">{{ICON4_SVG}}</div><div class="txt">{{ROW4_TEXT}}</div></div> -->
+  </div>
+
+  <!-- {{VISUAL_SRC}}: path PNG transparan -->
+  <img class="visual" src="{{VISUAL_SRC}}" alt="">
+
+  <div class="handle">@usernamekamu</div>
+</div>
+</body>
+</html>
